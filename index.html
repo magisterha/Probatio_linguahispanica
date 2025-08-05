@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Reinado de Rómulo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .word {
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+            display: inline;
+        }
+        .word:hover {
+            color: #4f46e5; /* indigo-600 */
+        }
+        #tooltip {
+            position: absolute;
+            background-color: #1e293b; /* slate-800 */
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            z-index: 100;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.2s, visibility 0.2s;
+            pointer-events: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        #tooltip.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+        #tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+        /* Styles for quiz */
+        .question-feedback.correct {
+            color: #16a34a; /* green-600 */
+        }
+        .question-feedback.incorrect {
+            color: #dc2626; /* red-600 */
+        }
+        label.correct {
+            background-color: #dcfce7; /* green-100 */
+            border-left: 4px solid #22c55e; /* green-500 */
+        }
+         label.incorrect {
+            background-color: #fee2e2; /* red-100 */
+            border-left: 4px solid #ef4444; /* red-500 */
+        }
+        .explanation {
+            display: none;
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background-color: #eef2ff; /* indigo-50 */
+            border-left: 4px solid #6366f1; /* indigo-500 */
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Tooltip Element -->
+    <div id="tooltip"></div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 md:py-16 max-w-4xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+                <span class="word" data-translation="國王">El</span> <span class="word" data-translation="的統治">Reinado</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="羅穆路斯">Rómulo:</span> <span class="word" data-translation="奠定">Forjando</span> <span class="word" data-translation="基礎">los</span> <span class="word" data-translation="基礎">Cimientos</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="羅馬">Roma</span>
+            </h1>
+        </header>
+
+        <main id="content" class="space-y-6 bg-white p-6 sm:p-8 md:p-10 rounded-2xl shadow-lg text-lg leading-relaxed">
+            <!-- Story Text -->
+            <p><span class="word" data-translation="歷史">La historia</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="羅穆路斯">Rómulo</span> <span class="word" data-translation="作為">como</span> <span class="word" data-translation="第一位">primer</span> <span class="word" data-translation="國王">rey</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="羅馬">Roma</span> <span class="word" data-translation="是">es</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="史詩般">relato épico</span>.</p>
+            <p><span class="word" data-translation="在">Tras</span> <span class="word" data-translation="一個">el</span> <span class="word" data-translation="不幸的">fatídico</span> <span class="word" data-translation="結局">desenlace</span> <span class="word" data-translation="與">con</span> <span class="word" data-translation="他">su</span> <span class="word" data-translation="兄弟">hermano</span> <span class="word" data-translation="雷穆斯">Remo,</span> <span class="word" data-translation="據">a quien</span> <span class="word" data-translation="傳統">según la tradición</span> <span class="word" data-translation="他">dio</span> <span class="word" data-translation="殺害">muerte,</span> <span class="word" data-translation="羅穆路斯">Rómulo</span> <span class="word" data-translation="成為">se erigió como</span> <span class="word" data-translation="唯一">el único</span> <span class="word" data-translation="君主">soberano</span> <span class="word" data-translation="的">de la</span> <span class="word" data-translation="城市">urbe</span>.</p>
+            <p><span class="word" data-translation="意識到">Consciente de</span> <span class="word" data-translation="que">que</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="城市">ciudad</span> <span class="word" data-translation="沒有...就不算什麼">no es nada sin</span> <span class="word" data-translation="其">sus</span> <span class="word" data-translation="人民">gentes,</span> <span class="word" data-translation="...之一">una de las</span> <span class="word" data-translation="最初的">primeras</span> <span class="word" data-translation="與">y</span> <span class="word" data-translation="最務實的">más pragmáticas</span> <span class="word" data-translation="決定">decisiones</span> <span class="word" data-translation="羅慕路斯的">de Rómulo</span> <span class="word" data-translation="是">fue</span> <span class="word" data-translation="為">la de</span> <span class="word" data-translation="他">poblar su</span> <span class="word" data-translation="新建立">recién fundada</span> <span class="word" data-translation="羅馬">Roma</span> <span class="word" data-translation="在">en el</span> <span class="word" data-translation="帕拉蒂尼山">Monte Palatino.</span></p>
+            <p><span class="word" data-translation="湧入">La afluencia</span> <span class="word" data-translation="大規模的">masiva</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="男性">hombres</span> <span class="word" data-translation="造成">generó</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="嚴重">grave</span> <span class="word" data-translation="問題">problema.</span></p>
+            <p><span class="word" data-translation="衝突">El conflicto</span> <span class="word" data-translation="不僅">no solo</span> <span class="word" data-translation="停止">cesó,</span> <span class="word" data-translation="還">sino que</span> <span class="word" data-translation="促成">dio paso a</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="聯合">unión</span> <span class="word" data-translation="史無前例的">sin precedentes.</span> <span class="word" data-translation="羅穆路斯">Rómulo</span> <span class="word" data-translation="與">y</span> <span class="word" data-translation="提圖斯·塔提烏斯">Tito Tacio</span> <span class="word" data-translation="同意">acordaron</span> <span class="word" data-translation="統治">gobernar</span> <span class="word" data-translation="共同地">conjuntamente.</span></p>
+            <p><span class="word" data-translation="結局">El final</span> <span class="word" data-translation="統治的">del reinado</span> <span class="word" data-translation="羅慕路斯的">de Rómulo</span> <span class="word" data-translation="充滿">está envuelto</span> <span class="word" data-translation="在">en el</span> <span class="word" data-translation="神秘">misterio.</span> <span class="word" data-translation="他">Él</span> <span class="word" data-translation="消失">desapareció</span> <span class="word" data-translation="在">durante</span> <span class="word" data-translation="一場">una</span> <span class="word" data-translation="風暴">tormenta.</span></p>
+
+            <!-- Quiz Sections -->
+            <div class="quiz-container mt-12 pt-8 border-t-2 border-slate-200">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-6"><span class="word" data-translation="語法">Ejercicios</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="語法">Gramática</span></h2>
+                
+                <!-- Grammar Quiz 1-5 -->
+                <div class="quiz-section space-y-8 mb-12" data-quiz-id="1">
+                    <div class="question-container" data-question-id="1">
+                        <p class="font-bold mb-2">1. <span class="word" data-translation="在">En</span> <span class="word" data-translation="句子">la frase</span> "...<span class="word" data-translation="羅穆路斯">Rómulo</span> <span class="word" data-translation="成為">se erigió</span>...", <span class="word" data-translation="動詞">el verbo</span> "<span class="word" data-translation="建立">erigió</span>" <span class="word" data-translation="是">está en</span> <span class="word" data-translation="什麼">qué</span> <span class="word" data-translation="時態">tiempo verbal?</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q1" value="a"> a) <span class="word" data-translation="簡單過去時">Pretérito perfecto simple</span></label><br><label><input type="radio" name="q1" value="b"> b) <span class="word" data-translation="過去未完成時">Pretérito imperfecto</span></label><br><label><input type="radio" name="q1" value="c"> c) <span class="word" data-translation="簡單將來時">Futuro simple</span></label><br><label><input type="radio" name="q1" value="d"> d) <span class="word" data-translation="現在直陳式">Presente de indicativo</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="簡單過去時">Pretérito perfecto simple</span> (<span class="word" data-translation="表示">Indica</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="過去">acción pasada</span> <span class="word" data-translation="且">y</span> <span class="word" data-translation="已完成">concluida</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="2">
+                         <p class="font-bold mb-2">2. <span class="word" data-translation="哪一個">¿Cuál</span> <span class="word" data-translation="詞">de las siguientes palabras</span> <span class="word" data-translation="是">es un</span> <span class="word" data-translation="形容詞">adjetivo</span> <span class="word" data-translation="修飾">que califica</span> <span class="word" data-translation="結局">a "desenlace"?</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q2" value="a"> a) <span class="word" data-translation="兄弟">hermano</span></label><br><label><input type="radio" name="q2" value="b"> b) <span class="word" data-translation="神聖的">sagrados</span></label><br><label><input type="radio" name="q2" value="c"> c) <span class="word" data-translation="新的">nueva</span></label><br><label><input type="radio" name="q2" value="d"> d) <span class="word" data-translation="不幸的">fatídico</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> d) <span class="word" data-translation="不幸的">fatídico</span> (<span class="word" data-translation="描述">Describe</span> <span class="word" data-translation="如何">cómo fue el</span> "<span class="word" data-translation="結局">desenlace</span>").</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="3">
+                        <p class="font-bold mb-2">3. <span class="word" data-translation="在">En el</span> <span class="word" data-translation="文本">texto,</span> <span class="word" data-translation="詞">la palabra</span> "<span class="word" data-translation="城市">urbe</span>" <span class="word" data-translation="是">es un</span> <span class="word" data-translation="同義詞">sinónimo</span> <span class="word" data-translation="的">de:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q3" value="a"> a) <span class="word" data-translation="衝突">conflicto</span></label><br><label><input type="radio" name="q3" value="b"> b) <span class="word" data-translation="田野">campo</span></label><br><label><input type="radio" name="q3" value="c"> c) <span class="word" data-translation="城市">ciudad</span></label><br><label><input type="radio" name="q3" value="d"> d) <span class="word" data-translation="宮殿">palacio</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="城市">ciudad</span> ("<span class="word" data-translation="城市">Urbe</span>" <span class="word" data-translation="是">es un</span> <span class="word" data-translation="文雅">sinónimo culto</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="城市">ciudad</span>).</p></div>
+                    </div>
+                     <div class="question-container" data-question-id="4">
+                        <p class="font-bold mb-2">4. <span class="word" data-translation="在">En la</span> <span class="word" data-translation="句子">oración</span> "...<span class="word" data-translation="不僅">no solo</span> <span class="word" data-translation="停止">cesó,</span> <span class="word" data-translation="還">sino que</span>...", <span class="word" data-translation="片語">la expresión</span> "<span class="word" data-translation="而是">sino que</span>" <span class="word" data-translation="是">es un</span> <span class="word" data-translation="連接詞">nexo:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q4" value="a"> a) <span class="word" data-translation="對立的">Adversativo</span></label><br><label><input type="radio" name="q4" value="b"> b) <span class="word" data-translation="因果的">Causal</span></label><br><label><input type="radio" name="q4" value="c"> c) <span class="word" data-translation="連續的">Consecutivo</span></label><br><label><input type="radio" name="q4" value="d"> d) <span class="word" data-translation="並列的">Copulativo</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="對立的">Adversativo</span> (<span class="word" data-translation="對比">Contrapone</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="想法">idea</span> <span class="word" data-translation="與">a</span> <span class="word" data-translation="另一個">otra</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="5">
+                        <p class="font-bold mb-2">5. <span class="word" data-translation="什麼">¿Cuál</span> <span class="word" data-translation="是">es el</span> <span class="word" data-translation="主語">sujeto</span> <span class="word" data-translation="的">de la</span> <span class="word" data-translation="句子">oración</span> "<span class="word" data-translation="湧入">La afluencia</span> <span class="word" data-translation="大規模的">masiva</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="男性">hombres</span> <span class="word" data-translation="造成">generó</span>..."?</p>
+                        <div class="space-y-2"><label><input type="radio" name="q5" value="a"> a) <span class="word" data-translation="一個">un</span> <span class="word" data-translation="嚴重">grave</span> <span class="word" data-translation="問題">problema</span></label><br><label><input type="radio" name="q5" value="b"> b) <span class="word" data-translation="造成">generó</span></label><br><label><input type="radio" name="q5" value="c"> c) <span class="word" data-translation="湧入">La afluencia</span> <span class="word" data-translation="大規模的">masiva</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="男性">hombres</span></label><br><label><input type="radio" name="q5" value="d"> d) <span class="word" data-translation="男性">hombres</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="湧入">La afluencia</span> <span class="word" data-translation="大規模的">masiva</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="男性">hombres</span> (<span class="word" data-translation="是">Es</span> <span class="word" data-translation="誰">quien</span> <span class="word" data-translation="執行">realiza</span> <span class="word" data-translation="動作">la acción</span>).</p></div>
+                    </div>
+                    <div class="mt-8 text-center"><button class="check-answers-btn bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors shadow-md"><span class="word" data-translation="檢查">Verificar</span> <span class="word" data-translation="答案">Respuestas</span> (1-5)</button></div>
+                </div>
+
+                <!-- Grammar Quiz 6-10 -->
+                <div class="quiz-section space-y-8 mb-12 pt-8 border-t border-slate-300" data-quiz-id="2">
+                    <div class="question-container" data-question-id="6">
+                        <p class="font-bold mb-2">6. <span class="word" data-translation="在">En la</span> <span class="word" data-translation="句子">frase</span> "...<span class="word" data-translation="兄弟">hermano</span> <span class="word" data-translation="雷穆斯">Remo,</span> <span class="word" data-translation="據">a quien</span>...", <span class="word" data-translation="關係代名詞">el pronombre relativo</span> "<span class="word" data-translation="誰">quien</span>" <span class="word" data-translation="指的是">se refiere a:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q6" value="a"> a) <span class="word" data-translation="羅穆路斯">Rómulo</span></label><br><label><input type="radio" name="q6" value="b"> b) <span class="word" data-translation="雷穆斯">Remo</span></label><br><label><input type="radio" name="q6" value="c"> c) <span class="word" data-translation="傳統">La tradición</span></label><br><label><input type="radio" name="q6" value="d"> d) <span class="word" data-translation="結局">El desenlace</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> b) <span class="word" data-translation="雷穆斯">Remo</span> (<span class="word" data-translation="代名詞">El pronombre</span> <span class="word" data-translation="指的是">se refiere a</span> <span class="word" data-translation="人">la persona</span> <span class="word" data-translation="提到">mencionada</span> <span class="word" data-translation="之前">justo antes</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="7">
+                        <p class="font-bold mb-2">7. <span class="word" data-translation="在">En la</span> <span class="word" data-translation="句子">oración</span> "...<span class="word" data-translation="同意">acordaron</span> <span class="word" data-translation="統治">gobernar</span> <span class="word" data-translation="共同地">conjuntamente</span>...", <span class="word" data-translation="詞">la palabra</span> "<span class="word" data-translation="共同地">conjuntamente</span>" <span class="word" data-translation="作為一個...的功能">funciona como un:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q7" value="a"> a) <span class="word" data-translation="形容詞">Adjetivo</span></label><br><label><input type="radio" name="q7" value="b"> b) <span class="word" data-translation="名詞">Sustantivo</span></label><br><label><input type="radio" name="q7" value="c"> c) <span class="word" data-translation="方式副詞">Adverbio de modo</span></label><br><label><input type="radio" name="q7" value="d"> d) <span class="word" data-translation="過去分詞">Verbo en participio</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="方式副詞">Adverbio de modo</span> (<span class="word" data-translation="解釋">Explica</span> <span class="word" data-translation="如何">de qué manera</span> <span class="word" data-translation="同意">acordaron</span> <span class="word" data-translation="統治">gobernar</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="8">
+                        <p class="font-bold mb-2">8. <span class="word" data-translation="在">La</span> <span class="word" data-translation="結構">estructura</span> <span class="word" data-translation="動詞">verbal</span> <span class="word" data-translation="在">en la</span> <span class="word" data-translation="句子">frase</span> "...<span class="word" data-translation="充滿">está envuelto</span> <span class="word" data-translation="在">en el</span> <span class="word" data-translation="神秘">misterio</span>" <span class="word" data-translation="處於">se encuentra en:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q8" value="a"> a) <span class="word" data-translation="主動語態">Voz activa</span></label><br><label><input type="radio" name="q8" value="b"> b) <span class="word" data-translation="被動語態">Voz pasiva</span></label><br><label><input type="radio" name="q8" value="c"> c) <span class="word" data-translation="將來完成時">Futuro perfecto</span></label><br><label><input type="radio" name="q8" value="d"> d) <span class="word" data-translation="命令式">Modo imperativo</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> b) <span class="word" data-translation="被動語態">Voz pasiva</span> (<span class="word" data-translation="使用">Usa la</span> <span class="word" data-translation="結構">estructura</span> <span class="word" data-translation="的">del</span> <span class="word" data-translation="動詞">verbo</span> "<span class="word" data-translation="是">ser</span>" + <span class="word" data-translation="過去分詞">participio</span> "<span class="word" data-translation="包圍">envuelto</span>". <span class="word" data-translation="主語">El sujeto</span> <span class="word" data-translation="不">no</span> <span class="word" data-translation="執行">realiza</span> <span class="word" data-translation="動作">la acción,</span> <span class="word" data-translation="它">la</span> <span class="word" data-translation="接收">recibe</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="9">
+                        <p class="font-bold mb-2">9. <span class="word" data-translation="在">En la</span> <span class="word" data-translation="結構">construcción</span> "<span class="word" data-translation="為了">Para</span> <span class="word" data-translation="確保">asegurar</span>...", <span class="word" data-translation="介詞">la preposición</span> "<span class="word" data-translation="為了">Para</span>" <span class="word" data-translation="引入一個...的概念">introduce una idea de:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q9" value="a"> a) <span class="word" data-translation="原因">Causa (motivo)</span></label><br><label><input type="radio" name="q9" value="b"> b) <span class="word" data-translation="目的">Finalidad (propósito)</span></label><br><label><input type="radio" name="q9" value="c"> c) <span class="word" data-translation="地方">Lugar</span></label><br><label><input type="radio" name="q9" value="d"> d) <span class="word" data-translation="時間">Tiempo</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> b) <span class="word" data-translation="目的">Finalidad (propósito)</span> (<span class="word" data-translation="回答">Responde a</span> <span class="word" data-translation="問題">la pregunta</span> "<span class="word" data-translation="為什麼">¿Para qué</span> <span class="word" data-translation="策劃">ideó</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="計畫">plan?</span>").</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="10">
+                        <p class="font-bold mb-2">10. <span class="word" data-translation="在">En la</span> <span class="word" data-translation="片語">expresión</span> "...<span class="word" data-translation="最受歡迎的">más populares</span>...", <span class="word" data-translation="形容詞">el adjetivo</span> <span class="word" data-translation="處於...級別">se encuentra en grado:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q10" value="a"> a) <span class="word" data-translation="原級">Positivo</span></label><br><label><input type="radio" name="q10" value="b"> b) <span class="word" data-translation="比較級">Comparativo</span></label><br><label><input type="radio" name="q10" value="c"> c) <span class="word" data-translation="絕對最高級">Superlativo absoluto</span></label><br><label><input type="radio" name="q10" value="d"> d) <span class="word" data-translation="相對最高級">Superlativo relativo</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> d) <span class="word" data-translation="相對最高級">Superlativo relativo</span> (<span class="word" data-translation="突出">Destaca</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="品質">cualidad</span> <span class="word" data-translation="在">al</span> <span class="word" data-translation="最高">máximo</span> <span class="word" data-translation="水平">nivel,</span> <span class="word" data-translation="但">pero</span> <span class="word" data-translation="在">dentro de</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="特定">conjunto específico</span>).</p></div>
+                    </div>
+                    <div class="mt-8 text-center"><button class="check-answers-btn bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors shadow-md"><span class="word" data-translation="檢查">Verificar</span> <span class="word" data-translation="答案">Respuestas</span> (6-10)</button></div>
+                </div>
+
+                <!-- Grammar Quiz 11-16 -->
+                <div class="quiz-section space-y-8 mb-12 pt-8 border-t border-slate-300" data-quiz-id="3">
+                    <h3 class="text-xl font-bold"><span class="word" data-translation="動詞變化">Conjugación</span>, <span class="word" data-translation="詞彙">Vocabulario</span> <span class="word" data-translation="與">y</span> <span class="word" data-translation="語法">Gramática</span></h3>
+                    <div class="question-container" data-question-id="11">
+                        <p class="font-bold mb-2">11. <span class="word" data-translation="變化動詞">Conjuga el verbo</span> "<span class="word" data-translation="給予">dar</span>" <span class="word" data-translation="在">en la</span> <span class="word" data-translation="第一人稱複數">primera persona del plural</span> (<span class="word" data-translation="我們">nosotros</span>) <span class="word" data-translation="的">del</span> <span class="word" data-translation="簡單將來時">futuro de indicativo.</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q11" value="a"> a) <span class="word" data-translation="我們將給予">Daremos</span></label><br><label><input type="radio" name="q11" value="b"> b) <span class="word" data-translation="我們給了">Dimos</span></label><br><label><input type="radio" name="q11" value="c"> c) <span class="word" data-translation="我們過去常給">Dábamos</span></label><br><label><input type="radio" name="q11" value="d"> d) <span class="word" data-translation="我們會給">Daríamos</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="我們將給予">Daremos</span> (<span class="word" data-translation="形式">Forma</span> <span class="word" data-translation="的">del</span> <span class="word" data-translation="簡單將來時">futuro simple</span> <span class="word" data-translation="為">para</span> "<span class="word" data-translation="我們">nosotros</span>").</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="12">
+                        <p class="font-bold mb-2">12. <span class="word" data-translation="在文本中尋找">Busca en el texto</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="反義詞">antónimo</span> <span class="word" data-translation="為">para el</span> <span class="word" data-translation="詞語">término</span> "<span class="word" data-translation="缺乏">escasez</span>".</p>
+                        <div class="space-y-2"><label><input type="radio" name="q12" value="a"> a) <span class="word" data-translation="湧入">Afluencia</span></label><br><label><input type="radio" name="q12" value="b"> b) <span class="word" data-translation="問題">Problema</span></label><br><label><input type="radio" name="q12" value="c"> c) <span class="word" data-translation="聯合">Unión</span></label><br><label><input type="radio" name="q12" value="d"> d) <span class="word" data-translation="死亡">Muerte</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="湧入">Afluencia</span> (<span class="word" data-translation="缺乏">Escasez</span> <span class="word" data-translation="是">es</span> <span class="word" data-translation="缺少">falta de algo,</span> <span class="word" data-translation="而">mientras que</span> <span class="word" data-translation="湧入">afluencia</span> <span class="word" data-translation="是">es</span> <span class="word" data-translation="豐富">abundancia</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="13">
+                        <p class="font-bold mb-2">13. <span class="word" data-translation="轉換動詞">Transforma el verbo</span> "<span class="word" data-translation="挑戰">desafiar</span>" <span class="word" data-translation="到">a la</span> <span class="word" data-translation="第三人稱單數">tercera persona del singular</span> <span class="word" data-translation="的">del</span> <span class="word" data-translation="過去未完成虛擬式">pretérito imperfecto de subjuntivo.</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q13" value="a"> a) <span class="word" data-translation="他將挑戰">Desafiará</span></label><br><label><input type="radio" name="q13" value="b"> b) <span class="word" data-translation="他挑戰了">Desafió</span></label><br><label><input type="radio" name="q13" value="c"> c) <span class="word" data-translation="他挑戰的話">Desafiara o desafiase</span></label><br><label><input type="radio" name="q13" value="d"> d) <span class="word" data-translation="他過去常挑戰">Desafiaba</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="他挑戰的話">Desafiara o desafiase</span> (<span class="word" data-translation="兩者">Ambas</span> <span class="word" data-translation="是">son</span> <span class="word" data-translation="有效">formas válidas</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="14">
+                        <p class="font-bold mb-2">14. <span class="word" data-translation="在">En el</span> <span class="word" data-translation="上下文">contexto</span>... "<span class="word" data-translation="羅穆路斯">Rómulo</span> <span class="word" data-translation="策劃">ideó</span> <span class="word" data-translation="一個">un</span> <span class="word" data-translation="計畫">plan</span> <span class="word" data-translation="大膽的">audaz</span>...", <span class="word" data-translation="什麼">qué</span> <span class="word" data-translation="意思">significa</span> <span class="word" data-translation="大膽的">"audaz"?</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q14" value="a"> a) <span class="word" data-translation="非常聰明">Que es muy inteligente.</span></label><br><label><input type="radio" name="q14" value="b"> b) <span class="word" data-translation="冒險的、大膽的和勇敢的">Que es arriesgado, atrevido y valiente.</span></label><br><label><input type="radio" name="q14" value="c"> c) <span class="word" data-translation="秘密的">Que es secreto.</span></label><br><label><input type="radio" name="q14" value="d"> d) <span class="word" data-translation="殘酷的">Que es cruel.</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> b) <span class="word" data-translation="冒險的、大膽的和勇敢的">Que es arriesgado, atrevido y valiente.</span></p></div>
+                    </div>
+                    <div class="question-container" data-question-id="15">
+                        <p class="font-bold mb-2">15. <span class="word" data-translation="變化">Conjuga</span> "<span class="word" data-translation="他們同意">acordaron</span>" <span class="word" data-translation="在">en</span> <span class="word" data-translation="簡單條件式">condicional simple</span> (<span class="word" data-translation="第三人稱複數">ellos</span>).</p>
+                        <div class="space-y-2"><label><input type="radio" name="q15" value="a"> a) <span class="word" data-translation="他們會同意">Acordarían</span></label><br><label><input type="radio" name="q15" value="b"> b) <span class="word" data-translation="他們同意（虛擬式）">Acuerden</span></label><br><label><input type="radio" name="q15" value="c"> c) <span class="word" data-translation="他們已經同意">Habían acordado</span></label><br><label><input type="radio" name="q15" value="d"> d) <span class="word" data-translation="他們將會同意">Acordarán</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="他們會同意">Acordarían</span> (<span class="word" data-translation="條件式">El condicional</span> <span class="word" data-translation="用於">se usa para</span> <span class="word" data-translation="表達">expresar</span> <span class="word" data-translation="假設">acciones hipotéticas</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="16">
+                        <p class="font-bold mb-2">16. <span class="word" data-translation="詞">La palabra</span> "<span class="word" data-translation="君主">soberano</span>" <span class="word" data-translation="是">es un</span> <span class="word" data-translation="下位詞">hipónimo</span> <span class="word" data-translation="的">del</span> <span class="word" data-translation="上位詞">hiperónimo:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q16" value="a"> a) <span class="word" data-translation="公民">Ciudadano</span></label><br><label><input type="radio" name="q16" value="b"> b) <span class="word" data-translation="士兵">Soldado</span></label><br><label><input type="radio" name="q16" value="c"> c) <span class="word" data-translation="統治者">Gobernante</span></label><br><label><input type="radio" name="q16" value="d"> d) <span class="word" data-translation="神">Dios</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="統治者">Gobernante</span> (<span class="word" data-translation="一個">Un</span> <span class="word" data-translation="君主">soberano</span> <span class="word" data-translation="是">es un</span> <span class="word" data-translation="類型">tipo de</span> <span class="word" data-translation="統治者">gobernante</span>).</p></div>
+                    </div>
+                    <div class="mt-8 text-center"><button class="check-answers-btn bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors shadow-md"><span class="word" data-translation="檢查">Verificar</span> <span class="word" data-translation="答案">Respuestas</span> (11-16)</button></div>
+                </div>
+
+                <!-- Grammar Quiz 17-22 -->
+                <div class="quiz-section space-y-8 pt-8 border-t border-slate-300" data-quiz-id="4">
+                     <h3 class="text-xl font-bold"><span class="word" data-translation="進階">Ejercicios</span> <span class="word" data-translation="練習">Avanzados</span></h3>
+                    <div class="question-container" data-question-id="17">
+                        <p class="font-bold mb-2">17. <span class="word" data-translation="在">En</span> "...<span class="word" data-translation="新建立">recién fundada</span> <span class="word" data-translation="羅馬">Roma</span>...", <span class="word" data-translation="什麼">qué</span> <span class="word" data-translation="語法功能">función gramatical</span> <span class="word" data-translation="有">cumple</span> "<span class="word" data-translation="建立">fundada</span>"?</p>
+                        <div class="space-y-2"><label><input type="radio" name="q17" value="a"> a) <span class="word" data-translation="動名詞">Gerundio</span></label><br><label><input type="radio" name="q17" value="b"> b) <span class="word" data-translation="名詞">Sustantivo</span></label><br><label><input type="radio" name="q17" value="c"> c) <span class="word" data-translation="過去分詞">Participio pasado</span> <span class="word" data-translation="作為">que funciona como</span> <span class="word" data-translation="形容詞">adjetivo.</span></label><br><label><input type="radio" name="q17" value="d"> d) <span class="word" data-translation="主要動詞">Verbo principal.</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="過去分詞">Participio pasado</span> <span class="word" data-translation="作為">que funciona como</span> <span class="word" data-translation="形容詞">adjetivo</span> (<span class="word" data-translation="描述">describe</span> <span class="word" data-translation="一個">una</span> <span class="word" data-translation="特徵">característica</span> <span class="word" data-translation="的">de</span> <span class="word" data-translation="羅馬">Roma</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="18">
+                        <p class="font-bold mb-2">18. <span class="word" data-translation="務實的">"Pragmáticas"</span> <span class="word" data-translation="意思">significa</span> <span class="word" data-translation="決定">que las decisiones</span> <span class="word" data-translation="是">fueron:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q18" value="a"> a) <span class="word" data-translation="受歡迎的">Populares.</span></label><br><label><input type="radio" name="q18" value="b"> b) <span class="word" data-translation="理論性的">Basadas en la teoría.</span></label><br><label><input type="radio" name="q18" value="c"> c) <span class="word" data-translation="快速的">Rápidas.</span></label><br><label><input type="radio" name="q18" value="d"> d) <span class="word" data-translation="實用的並專注於效用">Prácticas y enfocadas en la utilidad.</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> d) <span class="word" data-translation="實用的並專注於效用">Prácticas y enfocadas en la utilidad.</span></p></div>
+                    </div>
+                    <div class="question-container" data-question-id="19">
+                        <p class="font-bold mb-2">19. <span class="word" data-translation="變化">Conjuga</span> <span class="word" data-translation="動詞">el verbo</span> "<span class="word" data-translation="消失">desapareció</span>" <span class="word" data-translation="在">en la</span> <span class="word" data-translation="第一人稱單數">primera persona del singular</span> (<span class="word" data-translation="我">yo</span>) <span class="word" data-translation="的">del</span> <span class="word" data-translation="現在直陳式">presente de indicativo.</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q19" value="a"> a) <span class="word" data-translation="我消失">Desaparezco</span></label><br><label><input type="radio" name="q19" value="b"> b) <span class="word" data-translation="我過去常消失">Desaparecía</span></label><br><label><input type="radio" name="q19" value="c"> c) <span class="word" data-translation="我消失了">Desaparecí</span></label><br><label><input type="radio" name="q19" value="d"> d) <span class="word" data-translation="我將會消失">Desapareceré</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> a) <span class="word" data-translation="我消失">Desaparezco</span> (<span class="word" data-translation="是">Es la</span> <span class="word" data-translation="正確的">forma correcta</span> <span class="word" data-translation="為">para la</span> <span class="word" data-translation="動作">acción</span> <span class="word" data-translation="在">en el</span> <span class="word" data-translation="現在">presente</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="20">
+                        <p class="font-bold mb-2">20. <span class="word" data-translation="在">En</span> "...<span class="word" data-translation="史無前例的">sin precedentes</span>", <span class="word" data-translation="詞">la palabra</span> "<span class="word" data-translation="先例">precedentes</span>" <span class="word" data-translation="指的是">se refiere a que</span> <span class="word" data-translation="聯合">la unión:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q20" value="a"> a) <span class="word" data-translation="沒有">No tenía un</span> <span class="word" data-translation="領袖">líder.</span></label><br><label><input type="radio" name="q20" value="b"> b) <span class="word" data-translation="沒有">No tenía un</span> <span class="word" data-translation="目的">propósito.</span></label><br><label><input type="radio" name="q20" value="c"> c) <span class="word" data-translation="沒有先前的類似例子或案例">No tenía un ejemplo o caso anterior similar.</span></label><br><label><input type="radio" name="q20" value="d"> d) <span class="word" data-translation="沒有">No tenía el</span> <span class="word" data-translation="支持">apoyo</span> <span class="word" data-translation="的">de los</span> <span class="word" data-translation="神">dioses.</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="沒有先前的類似例子或案例">No tenía un ejemplo o caso anterior similar.</span></p></div>
+                    </div>
+                    <div class="question-container" data-question-id="21">
+                        <p class="font-bold mb-2">21. <span class="word" data-translation="變化">Conjuga</span> "<span class="word" data-translation="統治">gobernar</span>" <span class="word" data-translation="在">en</span> <span class="word" data-translation="過去完成虛擬式">pretérito pluscuamperfecto de subjuntivo</span> (<span class="word" data-translation="第三人稱複數">ellos</span>).</p>
+                        <div class="space-y-2"><label><input type="radio" name="q21" value="a"> a) <span class="word" data-translation="他們統治了">Gobernaron</span></label><br><label><input type="radio" name="q21" value="b"> b) <span class="word" data-translation="他們統治的話（虛擬式）">Gobernasen</span></label><br><label><input type="radio" name="q21" value="c"> c) <span class="word" data-translation="他們本可以統治">Hubieran o hubiesen gobernado</span></label><br><label><input type="radio" name="q21" value="d"> d) <span class="word" data-translation="他們已經統治">Habían gobernado</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> c) <span class="word" data-translation="他們本可以統治">Hubieran o hubiesen gobernado</span> (<span class="word" data-translation="這個">Este</span> <span class="word" data-translation="時態">tiempo</span> <span class="word" data-translation="用於">se usa para</span> <span class="word" data-translation="談論">hablar de</span> <span class="word" data-translation="假設">acciones hipotéticas</span> <span class="word" data-translation="在">en el</span> <span class="word" data-translation="過去">pasado</span>).</p></div>
+                    </div>
+                    <div class="question-container" data-question-id="22">
+                        <p class="font-bold mb-2">22. <span class="word" data-translation="在">En</span> "...<span class="word" data-translation="他">dio</span> <span class="word" data-translation="殺害">muerte</span>...", <span class="word" data-translation="動詞片語">la perífrasis verbal</span> <span class="word" data-translation="等同於動詞">equivale al verbo:</span></p>
+                        <div class="space-y-2"><label><input type="radio" name="q22" value="a"> a) <span class="word" data-translation="出生">Nacer</span></label><br><label><input type="radio" name="q22" value="b"> b) <span class="word" data-translation="殺死">Matar</span></label><br><label><input type="radio" name="q22" value="c"> c) <span class="word" data-translation="傷害">Herir</span></label><br><label><input type="radio" name="q22" value="d"> d) <span class="word" data-translation="原諒">Perdonar</span></label></div>
+                        <div class="explanation"><p><span class="word" data-translation="正確">Correcto:</span> b) <span class="word" data-translation="殺死">Matar</span> (<span class="word" data-translation="片語">La expresión</span> "<span class="word" data-translation="殺死某人">dar muerte a alguien</span>" <span class="word" data-translation="是">es una</span> <span class="word" data-translation="形式">forma más</span> <span class="word" data-translation="正式">formal</span> <span class="word" data-translation="的說">de decir</span> "<span class="word" data-translation="殺死">matar</span>").</p></div>
+                    </div>
+                    <div class="mt-8 text-center"><button class="check-answers-btn bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors shadow-md"><span class="word" data-translation="檢查">Verificar</span> <span class="word" data-translation="答案">Respuestas</span> (17-22)</button></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltip = document.getElementById('tooltip');
+            
+            // --- Event Delegation for Clicks for translation ---
+            document.body.addEventListener('click', function (e) {
+                const wordSpan = e.target.closest('.word');
+
+                if (wordSpan && wordSpan.dataset.translation) {
+                    e.stopPropagation(); 
+                    const translation = wordSpan.dataset.translation;
+                    const rect = wordSpan.getBoundingClientRect();
+
+                    tooltip.textContent = translation;
+                    tooltip.classList.add('visible');
+
+                    const tooltipRect = tooltip.getBoundingClientRect();
+                    let top = window.scrollY + rect.top - tooltipRect.height - 10;
+                    let left = window.scrollX + rect.left + (rect.width / 2) - (tooltipRect.width / 2);
+
+                    if (left < 0) left = 5;
+                    if (left + tooltipRect.width > window.innerWidth) left = window.innerWidth - tooltipRect.width - 5;
+                    if (top < window.scrollY) {
+                         top = window.scrollY + rect.bottom + 10;
+                    }
+
+                    tooltip.style.top = `${top}px`;
+                    tooltip.style.left = `${left}px`;
+                } else {
+                    tooltip.classList.remove('visible');
+                }
+            });
+
+            // --- Quiz Logic ---
+            const correctAnswers = {
+                q1: 'a', q2: 'd', q3: 'c', q4: 'a', q5: 'c',
+                q6: 'b', q7: 'c', q8: 'b', q9: 'b', q10: 'd',
+                q11: 'a', q12: 'a', q13: 'c', q14: 'b', q15: 'a', q16: 'c',
+                q17: 'c', q18: 'd', q19: 'a', q20: 'c', q21: 'c', q22: 'b'
+            };
+
+            document.querySelectorAll('.check-answers-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const quizSection = this.closest('.quiz-section');
+                    
+                    quizSection.querySelectorAll('.question-container').forEach(qContainer => {
+                        const questionId = 'q' + qContainer.dataset.questionId;
+                        const selectedOption = qContainer.querySelector(`input[name="${questionId}"]:checked`);
+                        const explanationDiv = qContainer.querySelector('.explanation');
+                        
+                        // Reset styles
+                        qContainer.querySelectorAll('label').forEach(l => l.classList.remove('correct', 'incorrect'));
+                        if(explanationDiv) explanationDiv.style.display = 'none';
+
+                        if (selectedOption) {
+                            const isCorrect = selectedOption.value === correctAnswers[questionId];
+                            const selectedLabel = selectedOption.parentElement;
+
+                            if (isCorrect) {
+                                selectedLabel.classList.add('correct');
+                            } else {
+                                selectedLabel.classList.add('incorrect');
+                                const correctLabel = qContainer.querySelector(`input[value="${correctAnswers[questionId]}"]`);
+                                if(correctLabel) correctLabel.parentElement.classList.add('correct');
+                            }
+                            if(explanationDiv) explanationDiv.style.display = 'block';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
